@@ -2,10 +2,16 @@
 {% load static %}
 
 {% block content %}
-    <h1>Posts</h1>
-    <button id = 'createPostButton'>Create post</button>
+    <div class="card">
+        <h1>Posts</h1>
+        <button id = 'createPostButton'>Create post</button>
+    </div>
     
     {% include 'post_app/create_post.html' %}
+{% endblock %}
+
+{% block aside %}
+    {% include 'user_info.html' %}
 {% endblock %}
 
 {% block links %}

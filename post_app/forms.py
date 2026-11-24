@@ -1,6 +1,7 @@
 from .models import *
 from django import forms
 from django.db import transaction
+from django.core.files.base import ContentFile
 from PIL import Image
 from io import BytesIO
 
@@ -83,16 +84,28 @@ class PostForm(forms.ModelForm):
             if quality > 35:
                 quality -= 10
             else:
+                if width <= 1 or height <= 1:
+                    break
+
                 width = int(width*0.9)
                 height = int(height*0.9)
-                
+                image = image.resize((width, height), Image.Resampling.LANCZOS) 
+
+        image.seek(0)   
+
+        image_name = f"compressed_{image.name.rsplit('.', 1)[0]}.jpg"
+        return ContentFile(buffer.getvalue(), name=image_name)    
+         
             
-# @transaction.atomic - декоратор який в разі помилки, повернить (відкатить) всі змінення БД які були в функції
-# from django.db import transaction
 
-# об'єкт, is_created = Модель.objects.get_or_create(поле=значення) -> 
-# отримує об'єкт або створює його (is_created - True/False)
+#   Стискання зображення:
+# image = Image.open(image) - створює Pillow об'єкт зображення (Image імпортувати з PIL)
+# image.seek(0) - ставить курсор, що читає зображення на початок
+# image = image.convert("RGB") - змінює формат зображення
+# image = image.resize(...) - змінює розмір зображення
+# image.save() - зберігає зображення (на диск або в буфер)
 
-# Валідація зображень в формі:
-#   forms.ImageField().clean(image)
-#   image.seek(0)
+# io - бібліотека для роботи з файлами та буфером
+# BytesIO - клас для створення порожнього буферу
+# buffer.getvalue() - отримує файл з буферу
+# ContentFile - клас, що перетворює байти з пам'яті у файл для збереження

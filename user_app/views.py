@@ -54,9 +54,6 @@ class CustomLoginView(LoginView):
     def form_invalid(self, form):
         return JsonResponse({"success": False, "errors": form.errors})
     
-class MainView(LoginRequiredMixin, TemplateView):
-    template_name = "user_app/main.html"
-    
 class VerifyCodeView(FormView):
     form_class = VerifyCodeForm
     http_method_names = ["post"]

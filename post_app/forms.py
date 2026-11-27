@@ -65,8 +65,8 @@ class PostForm(forms.ModelForm):
         for image in self.cleaned_data['images']:
             PostImage.objects.create(
                 post = post, 
-                # original_image = image,
-                # compressed_image = self.compress_image(image)
+                original_image = image,
+                compressed_image = self.compress_image(image)
             )
     
     def compress_image(self, photo):

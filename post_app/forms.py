@@ -58,20 +58,20 @@ class PostForm(forms.ModelForm):
         for tag_name in self.cleaned_data['new_tags']:
             tag, is_created = Tag.objects.get_or_create(name = tag_name)
             post.tags.add(tag)
-         
+        
         for url in self.cleaned_data['links']:
             link = PostLink.objects.create(post = post, url = url)
-
-        for image in self.cleaned_data['image']:
+            
+        for image in self.cleaned_data['images']:
             PostImage.objects.create(
                 post = post, 
-                original_image = image,
-                compressed_image = self.compress_image(image)
+                # original_image = image,
+                # compressed_image = self.compress_image(image)
             )
     
-    def compress_image(self, image):
-        image.seek(0)
-        image = Image.open(image)
+    def compress_image(self, photo):
+        photo.seek(0)
+        image = Image.open(photo)
         image = image.convert("RGB")
         quality = 85
         width, height = image.size
@@ -91,10 +91,11 @@ class PostForm(forms.ModelForm):
                 height = int(height*0.9)
                 image = image.resize((width, height), Image.Resampling.LANCZOS) 
 
-        image.seek(0)   
+        photo.seek(0)   
 
-        image_name = f"compressed_{image.name.rsplit('.', 1)[0]}.jpg"
-        return ContentFile(buffer.getvalue(), name=image_name)    
+        image_name = f"compressed_{photo.name.rsplit('.', 1)[0]}.jpg"
+        content_file = ContentFile(buffer.getvalue(), name=image_name)  
+        return content_file
          
             
 

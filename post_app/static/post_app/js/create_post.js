@@ -85,6 +85,8 @@ document.addEventListener("DOMContentLoaded", ()=>{
     const createPostForm = document.querySelector('#createPostForm')
     
     sendingForm(createPostForm, (data) => {
+        console.log(data);
+        
         if (data.success) {
             window.location.reload()
         } else {
@@ -93,4 +95,43 @@ document.addEventListener("DOMContentLoaded", ()=>{
     })
 })
 
+const imageInput = document.querySelector("#imageInput")
+const imageButton = document.querySelector("#addImage")
+const imageContainer = document.querySelector(".image-container")
+let listFiles = new DataTransfer()
 
+imageButton.addEventListener("click", ()=>{
+    imageInput.click()
+})
+
+imageInput.addEventListener("change", ()=>{
+    for (const file of imageInput.files){
+        listFiles.items.add(file)
+    }
+    imageInput.files = listFiles.files
+    displayImages()
+})
+
+function displayImages(){
+    imageContainer.innerHTML = "";
+    Array.from(listFiles.files).forEach((file, index)=>{
+        const container = document.createElement("div")
+        container.classList.add("image")
+
+        const image = document.createElement("img")
+        image.src = URL.createObjectURL(file)
+
+        const deleteBtn = document.createElement("button")
+        deleteBtn.type = "button"
+        deleteBtn.textContent = "🗑️"
+        deleteBtn.addEventListener("click", ()=>{
+            listFiles.items.remove(index)
+            imageInput.files = listFiles.files
+            displayImages() 
+        })
+
+        container.appendChild(image)
+        container.appendChild(deleteBtn)
+        imageContainer.appendChild(container)
+    })
+}

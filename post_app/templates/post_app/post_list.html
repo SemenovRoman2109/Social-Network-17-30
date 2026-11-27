@@ -1,0 +1,19 @@
+{%load static%}
+
+{%for post in posts%}
+    <h2>{{post.author}}</h2>
+    <h3>{{post.title}}</h3>
+    <h4>{{post.topic}}</h4>
+    <p>{{post.content}}</p>
+    <h2>Посилання</h2>
+    {%for link in post.links.all%}
+        <h4>{{link.url}}</h4>
+    {%endfor%}
+    <h2>Теги</h2>
+    {%for tag in post.tags.all%}
+        <h4>{{tag.name}}</h4>
+    {%endfor%}
+    {%for image in post.images.all%}
+        <img src={{image.compressed_image}}>
+    {%endfor%}
+{% endfor %}

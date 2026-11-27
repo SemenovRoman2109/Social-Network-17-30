@@ -25,8 +25,8 @@ class PostLink(models.Model):
         return f'<Link: {self.url}, for {self.post.title}>'
 
 class PostImage(models.Model):
-    original_image = models.ImageField(upload_to = "posts/original_images")
-    compressed_image = models.ImageField(upload_to = "posts/compressed_images")
+    original_image = models.ImageField(upload_to = "posts/original_images", blank=True, null=True)
+    compressed_image = models.ImageField(upload_to = "posts/compressed_images", blank=True, null=True)
     post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="images")
     
     def __str__(self):

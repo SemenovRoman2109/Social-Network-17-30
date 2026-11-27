@@ -33,7 +33,7 @@ sendingForm(registerForm, (data)=>{
 })
 sendingForm(loginForm, (data)=>{
     if (data.success){
-        window.location.href = '/main'
+        window.location.href = '/posts'
     }else {
         console.log(data.errors)
     }

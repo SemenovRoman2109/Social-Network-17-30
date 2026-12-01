@@ -9,6 +9,7 @@ function sendingForm(form, resultFunc){
             const response = await fetch(form.action, {
                 method: "POST",
                 headers: {
+                    "X-Requested-With": "XMLHttpRequest",
                     "X-CSRFToken": form.querySelector("input[name='csrfmiddlewaretoken']").value
                 },
                 body: formData

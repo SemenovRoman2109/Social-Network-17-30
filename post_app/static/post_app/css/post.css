@@ -19,3 +19,14 @@
     height: 50px;
     object-fit: contain;
 }
+
+#loadPostLine{
+    width: 100%;
+    height: 0px;
+}
+
+#postList{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}

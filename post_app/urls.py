@@ -3,5 +3,5 @@ from .views import *
 
 urlpatterns = [
     path("", PostView.as_view(), name = "main"),
-    path("create/", CreatePostView.as_view(), name = "create_post")
+    path("create/", CreatePostView.as_view(), name = "create_post"),
 ]

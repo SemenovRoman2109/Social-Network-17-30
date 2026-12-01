@@ -2,9 +2,11 @@
 {% load static %}
 
 {% block content %}
-    <div class="card">
-        <h1>Posts</h1>
-        <button id = 'createPostButton'>Create post</button>
+    <button id = 'createPostButton'>Create post</button>
+    <h1>Posts</h1>
+    <div id= 'postList'>
+        {% include 'post_app/post_list.html' %}
+        <div id = 'loadPostLine'></div>
     </div>
     
     {% include 'post_app/create_post.html' %}
@@ -20,4 +22,5 @@
 
 {% block scripts %}
     <script src="{% static 'post_app/js/create_post.js'%}"></script>
+    <script src="{% static 'post_app/js/load_posts.js'%}"></script>
 {% endblock %}

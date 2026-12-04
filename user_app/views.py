@@ -7,6 +7,7 @@ from django.conf import settings
 from django.core.mail import send_mail
 from .forms import *
 from django.http import JsonResponse
+from utils.get_friend_sections import *
 # Create your views here.
 
 class RegistrationView(CreateView):
@@ -116,3 +117,16 @@ class FirstEntryView(LoginRequiredMixin, FormView):
 # Щоб на сторінку могли увійти тільки авторизовані користувачі -> успадкувати LoginRequiredMixin
 # В settings.py потрібно вказати посилання на сторінку login -> LOGIN_URL 
 # from django.contrib.auth.mixins import LoginRequiredMixin
+
+class FriendsView(LoginRequiredMixin, TemplateView):
+    template_name = "user_app/friends.html"
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["sections"] = {
+            "requests": {"title": "Запити", "users": get_friend_requests(self.request.user)[:6]},
+            "friends": {"title": "Друзі", "users": get_friends(self.request.user)[:6]},
+            'recomendations': {"title": "Рекомендації", "users": get_friend_recomendations(self.request.user)[:6]}
+            
+        }
+        return context

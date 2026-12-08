@@ -21,13 +21,13 @@ def get_friends(user):
     friends = User.objects.filter(id__in=friends_ids)
     return friends
 
-def get_friend_recomendations(user):
+def get_friend_recommendations(user):
     sent_busy_ids = user.sent_friendships.values_list("to_user_id", flat = True)
     received_busy_ids = user.received_friendships.values_list("from_user_id", flat = True)
 
-    busy_ids = list(sent_busy_ids) + list(received_busy_ids)
-    recomendations = User.objects.exclude(id__in= busy_ids)
-    return recomendations
+    busy_ids = list(sent_busy_ids) + list(received_busy_ids) + [user.id]
+    recommendations = User.objects.exclude(id__in= busy_ids)
+    return recommendations
 
 
 # Модель.objects.filter(фільтрація).values_list("поле", flat=True)

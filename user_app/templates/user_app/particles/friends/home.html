@@ -1,0 +1,16 @@
+<div id="friendsHome">
+    {% for key, section in sections.items %}
+        <section style="border: 1px solid black;" class="card">
+            <div style="display: flex; justify-content: space-between;">
+                <h2>{{ section.title }}</h2>
+                <button type="button" class = "open-section-button" data-section-link="{{ key }}">Дивитись всі</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px" data-home-section="{{ key }}">
+                {% include "user_app/particles/friends/card.html" with users=section.users section=key %}
+            </div>
+        </section>
+    {% endfor %}
+</div>
+
+
+

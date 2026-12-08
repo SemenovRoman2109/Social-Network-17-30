@@ -1,0 +1,17 @@
+{% for user in users %}
+    <div class='user' data-id="{{ user.id}}">
+        <p>@{{ user.username}}</p>
+        <div class='buttons'>
+            {% if section == 'friends' %}
+                <button class='action-btn' data-url='{% url "main" %}'>Повідомлення</button>
+                <button class='action-btn' data-url='{% url "main" %}'>Видалити</button>
+            {% elif section == 'requests' %}
+                <button class='action-btn' data-url='{% url "main" %}'>Підтвердити</button>
+                <button class='action-btn' data-url='{% url "main" %}'>Видалити</button>
+            {% elif section == 'recommendations' %}
+                <button class='action-btn' data-url='{% url "main" %}'>Додати</button>
+                <button class='action-btn' data-url='{% url "main" %}'>Видалити</button>
+            {% endif %}
+        </div>
+    </div>
+{% endfor %}

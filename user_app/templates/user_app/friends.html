@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'user_app/css/friends.css' %}">
+{% endblock %}
+
+{% block title %}Друзі{% endblock %}
+
+{% block aside %}
+    {% include "user_app/particles/friends/nav.html" %}
+{% endblock %}
+
+{% block content %}
+    {% include "user_app/particles/friends/home.html" %}
+    {% include "user_app/particles/friends/section.html" %}
+{% endblock %}
+
+
+{% block scripts %}
+    <script src="{% static 'user_app/js/friends.js' %}"></script>
+{% endblock %}

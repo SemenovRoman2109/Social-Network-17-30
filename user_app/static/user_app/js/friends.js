@@ -29,7 +29,19 @@ async function loadUsers(){
         firendsSectionList.insertAdjacentHTML("beforeend", data.html )
     }
     isLoading=false
+    if (isLineVisible() && hasNext){
+        currentPage += 1
+        await loadUsers()
+
+    }
 }
+
+function isLineVisible(){
+    const rectLine = friendsLoadLine.getBoundingClientRect()
+    const documentBottom = content ? content.getBoundingClientRect().bottom : window.innerWidth
+    return rectLine.top <= documentBottom + 150
+}
+
 
 
 async function openSection(section) {

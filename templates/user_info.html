@@ -4,8 +4,8 @@
     <div class="user-main-info">
         <img src="{% static 'img/test_avatar.png' %}" alt="">
         <span class="username-container">
-            <h4>Lina Li</h4>
-            <p>@thelili</p>
+            <h4>{{ profile.first_name }} {{ profile.last_name }}</h4>
+            <p>@{{ profile.username }}</p>
         </span>
     </div>
     <div class="account-info">
@@ -22,4 +22,19 @@
             <p>Друзі</p>
         </span>
     </div>
+    {% if friend_status and friend_status != "self" %}
+        <div class="buttons">
+            {% if friend_status == "recommendation" %}
+                <button>Додати</button>
+            {% elif friend_status == "friend"%}
+                <button>Повідомлення</button>
+                <button>Видалити</button>
+            {% elif friend_status == "outgoing_request"%}
+                <button>Відізвати</button>
+            {% elif friend_status == "incoming_request"%}
+                <button>Підтвердити</button>
+                <button>Відхилити</button>
+            {% endif %}
+        </div>
+    {% endif %}
 </div>

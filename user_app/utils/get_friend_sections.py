@@ -30,6 +30,27 @@ def get_friend_recommendations(user):
     return recommendations
 
 
+def get_friend_status(user, other_user):
+    if user == other_user:
+        return "self"
+    
+    friendship = Friendship.objects.filter(from_user = other_user, to_user = user).first()
+    if not friendship: 
+        friendship = Friendship.objects.filter(from_user = user, to_user = other_user).first()
+        
+    if not friendship or friendship.status == "ignored":
+        return "recommendation"
+    
+    if friendship.status == "accepted":
+        return "friend"
+
+    if friendship.status == "pending":
+        if friendship.from_user == user:
+            return "outgoing_request"
+        else:
+            return "incoming_request"
+
+
 # Модель.objects.filter(фільтрація).values_list("поле", flat=True)
 # values_list - з всіх об'єктів моделі отримує тільки вказане поле (flat=True робить одним цільним списком)
 

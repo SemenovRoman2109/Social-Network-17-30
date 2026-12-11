@@ -3,14 +3,18 @@
         <p>@{{ user.username}}</p>
         <div class='buttons'>
             {% if section == 'friends' %}
-                <button class='action-btn' data-url='{% url "main" %}'>Повідомлення</button>
-                <button class='action-btn' data-url='{% url "main" %}'>Видалити</button>
+                <button class='action-btn'>Повідомлення</button>
+                <button class='action-btn'>Видалити</button>
             {% elif section == 'requests' %}
-                <button class='action-btn' data-url='{% url "main" %}'>Підтвердити</button>
-                <button class='action-btn' data-url='{% url "main" %}'>Видалити</button>
+                <a href="{% url 'profile' user.id %}">
+                    <button class='action-btn'>Підтвердити</button>
+                </a>
+                <button class='action-btn'>Видалити</button>
             {% elif section == 'recommendations' %}
-                <button class='action-btn' data-url='{% url "main" %}'>Додати</button>
-                <button class='action-btn' data-url='{% url "main" %}'>Видалити</button>
+                <a href="{% url 'profile' user.id %}">
+                    <button class='action-btn'>Додати</button>
+                </a>
+                <button class='action-btn'>Видалити</button>
             {% endif %}
         </div>
     </div>

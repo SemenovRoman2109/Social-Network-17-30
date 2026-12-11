@@ -14,7 +14,7 @@ openLogin.addEventListener('click',() => {
 openRegister.addEventListener('click',() => {
     loginForm.classList.remove('opened-form')
     registerForm.classList.add('opened-form')
-})
+}) 
 
 backToRegister.addEventListener('click',() => {
     verificateForm.classList.remove('opened-form')

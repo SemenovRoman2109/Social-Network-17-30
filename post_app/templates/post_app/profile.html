@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div id= 'postList'>
+        {% include 'post_app/post_list.html' %}
+        <div data-url="{% url 'profile' profile.id %}" id = 'loadPostLine'></div>
+    </div>
+    
+{% endblock %}
+
+{% block aside %}
+    {% include 'user_info.html' with profile=profile friend_status=friend_status %}
+{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{% static 'post_app/css/post.css' %}">
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'post_app/js/create_post.js'%}"></script>
+    <script src="{% static 'post_app/js/load_posts.js'%}"></script>
+{% endblock %}

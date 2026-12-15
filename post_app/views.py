@@ -64,7 +64,7 @@ class ProfileView(PostView):
     
     def get_queryset(self):
         author = User.objects.filter(id = self.kwargs.get('profile_id')).first()
-        return Post.objects.filter(author=author)
+        return Post.objects.filter(author=author).order_by("id")
 
     def get_context_data(self):
         context =  super().get_context_data()

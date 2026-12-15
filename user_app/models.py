@@ -52,6 +52,7 @@ class User(AbstractUser):
     def __str__(self):
         return f'<User: {self.email}>'
 
+
 class VerifyCode(models.Model):
     code = models.CharField(max_length=20)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='verify_code')

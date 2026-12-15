@@ -157,6 +157,10 @@ aside {
     justify-content: center;
 }
 
+.hidden{
+    display: none;
+}
+
 #detailUserModel, #createPostForm{
     display: flex;
     flex-direction: column;

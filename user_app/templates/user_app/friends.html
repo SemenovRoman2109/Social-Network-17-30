@@ -14,9 +14,11 @@
 {% block content %}
     {% include "user_app/particles/friends/home.html" %}
     {% include "user_app/particles/friends/section.html" %}
+    {% include "user_app/particles/friends/remove_modal.html" %}
 {% endblock %}
 
 
 {% block scripts %}
+    <script src="{% static 'user_app/js/delete_friend.js' %}"></script>
     <script src="{% static 'user_app/js/friends.js' %}"></script>
 {% endblock %}

@@ -1,6 +1,6 @@
 {% load static %}
 
-<div class="card" id="userInfo">
+<div class="card user" id="userInfo" data-id = "{{profile.id}}">
     <div class="user-main-info">
         <img src="{% static 'img/test_avatar.png' %}" alt="">
         <span class="username-container">
@@ -10,7 +10,7 @@
     </div>
     <div class="account-info">
         <span>
-            <h5>566</h5>
+            <h5>{{ profile.posts.count }}</h5>
             <p>Дописи</p>
         </span>
         <span>
@@ -25,15 +25,25 @@
     {% if friend_status and friend_status != "self" %}
         <div class="buttons">
             {% if friend_status == "recommendation" %}
-                <button>Додати</button>
+                <form action="{% url 'friend_action' %}" method = 'post'>
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{ profile.id }}">
+                    <input type="hidden" name="type" value="add">
+                    <button>Додати</button>
+                </form>
             {% elif friend_status == "friend"%}
                 <button>Повідомлення</button>
-                <button>Видалити</button>
+                <button data-type = "remove" class = "delete-user">Видалити</button>
             {% elif friend_status == "outgoing_request"%}
-                <button>Відізвати</button>
+                <button data-type = "remove" class = "delete-user">Відізвати</button>
             {% elif friend_status == "incoming_request"%}
-                <button>Підтвердити</button>
-                <button>Відхилити</button>
+                <form action="{% url 'friend_action' %}" method = 'post'>
+                    {%csrf_token%}
+                    <input type="hidden" name="id" value="{{ profile.id }}">
+                    <input type="hidden" name="type" value="accept">
+                    <button>Підтвердити</button>
+                </form>
+                <button data-type = "reject" class = "delete-user">Відхилити</button>
             {% endif %}
         </div>
     {% endif %}

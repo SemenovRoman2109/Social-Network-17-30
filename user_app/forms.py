@@ -52,3 +52,15 @@ class FirstEntryForm(forms.ModelForm):
         return pseudonym
 
         # __iexact в Модель.objects.filter(поле__iexact=значення) - щоб не враховувати регістер літер
+
+class FriendActionForm(forms.Form):
+    id = forms.ModelChoiceField(
+        queryset = User.objects.all()
+    )
+    type = forms.ChoiceField(choices = [
+        ("add", "add"),
+        ("accept", "accept"),
+        ('reject', "reject"),
+        ('ignore', "ignore"),
+        ('remove', "remove")
+    ])

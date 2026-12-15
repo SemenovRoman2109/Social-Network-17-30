@@ -27,12 +27,12 @@ async function loadUsers(){
     hasNext = data.has_next
     if (data.success){
         firendsSectionList.insertAdjacentHTML("beforeend", data.html )
+        createDeleteButtonEvent()
     }
     isLoading=false
     if (isLineVisible() && hasNext){
         currentPage += 1
         await loadUsers()
-
     }
 }
 

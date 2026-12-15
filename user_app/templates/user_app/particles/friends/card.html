@@ -4,17 +4,17 @@
         <div class='buttons'>
             {% if section == 'friends' %}
                 <button class='action-btn'>Повідомлення</button>
-                <button class='action-btn'>Видалити</button>
+                <button data-type = "remove" class='action-btn delete-user'>Видалити</button>
             {% elif section == 'requests' %}
                 <a href="{% url 'profile' user.id %}">
                     <button class='action-btn'>Підтвердити</button>
                 </a>
-                <button class='action-btn'>Видалити</button>
+                <button data-type = "reject" class='action-btn delete-user'>Видалити</button>
             {% elif section == 'recommendations' %}
                 <a href="{% url 'profile' user.id %}">
-                    <button class='action-btn'>Додати</button>
+                    <button class='action-btn '>Додати</button>
                 </a>
-                <button class='action-btn'>Видалити</button>
+                <button data-type = "ignore" class='action-btn delete-user'>Видалити</button>
             {% endif %}
         </div>
     </div>

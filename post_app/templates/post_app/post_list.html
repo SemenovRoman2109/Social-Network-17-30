@@ -2,7 +2,7 @@
 
 {% for post in posts %}
     <div class= "card">
-        <h2>Author: {{ post.author.username }}</h2>
+        <h2><a href="{% url 'profile' post.author.id %}">Author: {{ post.author.username }}</a></h2>
         <h3>{{post.title}}</h3>
         <h4>{{post.topic}}</h4>
         <p>{{post.content}}</p>

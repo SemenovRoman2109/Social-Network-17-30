@@ -9,6 +9,7 @@ urlpatterns = [
     path('', AuthView.as_view(), name = 'auth'),
     path('first_entry/', FirstEntryView.as_view(), name = 'first_entry'),
     path('friends/', FriendsView.as_view() ,name='friends'),
-    path('friends/get/', GetFriendSectionView.as_view(), name = 'get_friends')
+    path('friends/get/', GetFriendSectionView.as_view(), name = 'get_friends'),
+    path('friends/action/', FriendActionView.as_view(), name = 'friend_action'),
     
 ]

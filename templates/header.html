@@ -9,7 +9,7 @@
             <img src = "{% static 'img/main.svg' %}">
             Головна
         </a>
-        <a href="{% url 'main' %}" class = 'link {% if request.resolver_match.url_name == "my_posts" %}active-link{% endif %}'>
+        <a href="{% url 'profile' user.id %}" class = 'link {% if request.resolver_match.url_name == "profile" %}active-link{% endif %}'>
             <img src = "{% static 'img/posts.svg' %}">
             Мої публікації
         </a>

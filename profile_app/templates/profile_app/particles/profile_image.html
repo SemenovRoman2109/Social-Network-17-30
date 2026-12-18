@@ -1,0 +1,13 @@
+{% load static %}
+
+<div>
+    <p>Картка профілю</p>
+    <button class = 'edit-btn' id="editImageButton">'Редагувати</button>
+    {% if user.profile.avatar %}
+        <img src="{{ user.profile.avatar.url }}" alt="">
+    {% else %}
+        <img src="{% static 'profile_app/img/avatar.png' %}" alt="">
+    {% endif %}
+    <p> {{user.profile.first_name}} {{user.profile.second_name}}</p>
+    <p>@{{user.profile.username}}</p>
+</div>

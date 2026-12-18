@@ -3,6 +3,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth import login
 from ..models import VerifyCode
+from profile_app.models import Profile
 from django.conf import settings
 from django.core.mail import send_mail
 from ..forms import *
@@ -20,6 +21,8 @@ class RegistrationView(CreateView):
         user = form.save(commit=False)
         user.is_active = False
         user.save()
+
+        profile = Profile.objects.create(user = user)
         
         verify_code = VerifyCode.objects.create(code = 0, user = user)
         verify_code.generate_code()
@@ -106,7 +109,7 @@ class AuthView(TemplateView):
             "email": email
         }
         return context
-
+        
 class FirstEntryView(LoginRequiredMixin, FormView):
     form_class = FirstEntryForm
     http_method_names = ["post"]

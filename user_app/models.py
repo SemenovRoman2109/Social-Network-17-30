@@ -35,12 +35,6 @@ class User(AbstractUser):
         null=True,
         blank=True,
     )
-    pseudonym = models.CharField(
-        max_length=30,
-        unique=True,
-        null=True,
-        blank=True,
-    )
     email = models.EmailField(
         unique= True
     )

@@ -1,0 +1,9 @@
+.container-form .show-edit{
+    display: none;
+}
+.container-form.edit .show-edit{
+    display: flex;
+}
+.container-form.edit .show-view{
+    display: none;
+}

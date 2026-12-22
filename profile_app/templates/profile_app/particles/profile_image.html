@@ -1,13 +1,24 @@
 {% load static %}
 
-<div>
+<form class="container-form" id="imageForm" enctype="multipart/form-data" action = "{% url 'update_profile_image' %}">
+    {% csrf_token %}
     <p>Картка профілю</p>
-    <button class = 'edit-btn' id="editImageButton">'Редагувати</button>
+    <button type="button" class = 'edit-btn show-view' id="editImageButton">Редагувати</button>
+    <button type="submit" class = 'save-btn show-edit' id="saveImageButton">Зберегти</button>
+    <button type="button" class = 'cancel-btn show-edit' id="cancelImageButton">Скасувати</button>
     {% if user.profile.avatar %}
-        <img src="{{ user.profile.avatar.url }}" alt="">
+        <img id="avatarImg" data-original-src="{{ user.profile.avatar.url }}" src="{{ user.profile.avatar.url }}" alt="">
     {% else %}
-        <img src="{% static 'profile_app/img/avatar.png' %}" alt="">
+        <img id="avatarImg" data-original-src="{% static 'profile_app/img/avatar.png' %}" src="{% static 'profile_app/img/avatar.png' %}" alt="">
     {% endif %}
-    <p> {{user.profile.first_name}} {{user.profile.second_name}}</p>
-    <p>@{{user.profile.username}}</p>
-</div>
+    <div class = "show-edit">
+        <button type="button" id="addAvatarButton">+ Додати</button>
+        <input style="display:none" type="file" id="addAvatarInput" name = "avatar" accept="image/*">
+    </div>
+    <p> {{user.first_name}} {{user.last_name}}</p>
+    <p class = "show-view" id="username">@{{user.username}}</p>
+    <div class = "show-edit">
+        <p>Ім’я користувача</p>
+        <input type = "text" id="usernameInput" name = "username" value = "{{user.username}}" data-original-value='{{user.username}}' >
+    </div>
+</form>

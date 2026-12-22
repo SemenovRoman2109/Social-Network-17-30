@@ -1,8 +1,9 @@
 from django.shortcuts import render
 from django.views.generic import TemplateView, FormView
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .forms import ProfileImageForm, SignatureForm
+from .forms import MainInfoForm, ProfileImageForm, SignatureForm
 from django.http import JsonResponse
+from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.views import PasswordChangeView
 from .models import Profile
 # Create your views here
@@ -26,18 +27,19 @@ class UpdateProfileImageView(LoginRequiredMixin, FormView):
         return JsonResponse({"success": True})
     
     def form_invalid(self, form):
-        return JsonResponse({"success": False})
+        return JsonResponse({"success": False, "errors": form.errors})
 
 class UpdateProfilePasswordView(LoginRequiredMixin, PasswordChangeView):
     template_name = "profile_app/particles/profile_password.html"
     http_method_names = ["post"]
     
     def form_valid(self, form):
-        super().form_valid(form)
+        form.save()
+        update_session_auth_hash(self.request, form.user)
         return JsonResponse({"success": True})
     
     def form_invalid(self, form):
-        return JsonResponse({"success": False})
+        return JsonResponse({"success": False, "errors": form.errors})
     
 class UpdateProfileSignatureView(LoginRequiredMixin, FormView):
     form_class = SignatureForm
@@ -54,4 +56,22 @@ class UpdateProfileSignatureView(LoginRequiredMixin, FormView):
         return JsonResponse({"success": True})
     
     def form_invalid(self, form):
-        return JsonResponse({"success": False})
+        return JsonResponse({"success": False, "errors": form.errors})
+
+class UpdateProfileMainInfoView(LoginRequiredMixin, FormView):
+    form_class = MainInfoForm
+    http_method_names = ["post"]
+    
+    def form_valid(self, form: MainInfoForm):
+        user = self.request.user
+        user.first_name = form.cleaned_data["first_name"]
+        user.last_name = form.cleaned_data["last_name"]
+        user.save()
+        profile : Profile = user.profile
+        profile.birth_date = form.cleaned_data["birth_date"]
+        profile.save()
+        
+        return JsonResponse({"success": True})
+    
+    def form_invalid(self, form):
+        return JsonResponse({"success": False, "errors": form.errors})

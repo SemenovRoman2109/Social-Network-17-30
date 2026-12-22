@@ -1,11 +1,19 @@
 {% load static %}
-<div>
-    <p></p>
-    <button class = 'edit-btn' id = 'editMainInfoButton'> </button>
-    <p></p>
-    <input type="text" name="firs_tname" placeholder = "" required>
-    <p></p>
-    <input type="text" name="last_tname" placeholder = "" required>
-    <p></p>
-    <input type="text" name="" placeholder = "" required>
-</div>
+
+<form class="container-form" id="mainInfoForm" action = "{% url 'update_profile_main_info' %}">
+    {% csrf_token %}
+    <p>Картка профілю</p>
+    <button type="button" class = 'edit-btn show-view' id="editMainInfoButton">Редагувати</button>
+    <button type="submit" class = 'save-btn show-edit' id="saveMainInfoButton">Зберегти</button>
+    <button type="button" class = 'cancel-btn show-edit' id="cancelMainInfoButton">Скасувати</button>
+    <div>
+        <label for="nameInput">Ім’я</label>
+        <input class="dissabled-input" type="text" name = "first_name" id="nameInput" data-value-original = "{{user.first_name}}" value = "{{user.first_name}}" disabled required>
+
+        <label for="lastNameInput">Прізвище</label>
+        <input class="dissabled-input" type="text" name = "last_name" id="lastNameInput" data-value-original = "{{user.last_name}}" value = "{{user.last_name}}" disabled required>
+        
+        <label for="birthDateInput">дата народження</label>
+        <input class="dissabled-input" type="date" name = "birth_date" id="birthDateInput" data-value-original = "{{user.profile.birth_date|date:'Y-m-d'}}" value = "{{user.profile.birth_date|date:'Y-m-d'}}" disabled required>
+    </div>
+</form>

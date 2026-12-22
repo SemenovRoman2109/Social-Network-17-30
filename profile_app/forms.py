@@ -3,25 +3,23 @@ from user_app.models import User
 from profile_app.models import Profile
 from django.utils import timezone
 
-class ProfileImageForm(forms.ModelForm):
-    avatar = forms.ImageField()
+class ProfileImageForm(forms.Form):
+    avatar = forms.ImageField(required=False)
+    username = forms.CharField(max_length=255, required=True)
 
-    class Meta:
-        model = User
-        fields = ["username"]
         
 class MainInfoForm(forms.ModelForm):
     birth_date = forms.DateField()
     
     class Meta:
         model = User
-        fields = ["first_name", "last_name", "email"]
+        fields = ["first_name", "last_name"]
         
 
     def clean_birth_date(self):
         birth_date = self.cleaned_data.get("birth_date")
 
-        if birth_date >= timezone.now():
+        if birth_date >= timezone.now().date():
             raise forms.ValidationError("Пожалуйста, введите корректную дату рождения")
         
         return birth_date

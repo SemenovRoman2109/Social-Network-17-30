@@ -1,6 +1,11 @@
 {% extends "base.html"%}
 {% load static %}
 
+{% block links %}
+    <link rel = "stylesheet" href="{% static 'profile_app/css/settings.css'%}">
+{% endblock %}
+
+
 {% block content %}
     {% include "profile_app/particles/profile_image.html" %}
     {% include "profile_app/particles/profile_main_info.html" %}
@@ -9,5 +14,5 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'profile_app/js/'%}"></script>
+    <script src="{% static 'profile_app/js/settings.js' %}"></script>
 {% endblock %}
